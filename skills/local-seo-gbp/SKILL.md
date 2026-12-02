@@ -27,7 +27,12 @@ Then link each location to its client: `gbp_list_locations` gives the `gbp_locat
 - `gbp_update_profile` previews first (Google checks the change, nothing saved). Show every before and after, and confirm only on the person's yes. Changing the **main** category also needs `confirm_primary_category`, because it moves where the business shows in Maps; say that plainly.
 - Google reviews each edit before publishing it (usually minutes, sometimes longer) and can reject it. Say which fields are pending, and check later with `gbp_profile` rather than assuming it is live.
 - Usual wins: a main category that matches the main service, additional categories for the others, every town actually served as a service area, a description that names the services and the area in the first sentence.
+- Keep the name as the business really uses it: services and towns go in their own fields, never stuffed into the name.
+- A service-area business keeps its address hidden. One profile per real, staffed location; listing another town as a service area doesn't create a location, and a mailbox or unstaffed office doesn't qualify.
+- The same name, phone, hours and description everywhere: the profile, the website (its schema too) and the main directories. AI assistants and Google cross-check them, and a wrong phone or old address on a directory sends customers away: fix that listing before adding new ones.
+- Profile Q&A: Google shut its Q&A API in November 2025, so don't plan on seeding questions there. Answer common questions on the website and in the profile's own fields instead.
 
 ## Rules
 - Replies, posts and listing edits are public under the business name; never apply one the person has not read.
+- Never promise a map position; distance from the searcher is part of how Google ranks the map.
 - Report performance with the period and compare to the previous period.

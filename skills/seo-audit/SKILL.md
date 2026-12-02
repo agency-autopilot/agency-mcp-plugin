@@ -20,6 +20,18 @@ description: Audits a client's organic search health using Search Console, Googl
 ## Judge, then write
 Score each finding by expected lead impact, not by SEO purity. Lead-generating service pages come first.
 
+Fix in this order: can Google reach and index the page → does it answer what the searcher wants → is it the best page for that search → do other sites vouch for it. Links never fix a page that answers the wrong question.
+
+What `site_check` and `site_health` now flag, and what to do:
+- **A canonical pointing at the home page** (critical): the page can't rank on its own. Point it at itself in the SEO plugin or theme.
+- **Near copies**: town or service pages whose wording is the same once the town is set aside. Google shows one and ignores the rest: give each page something true about its own town (jobs, photos, reviews, local details the client confirmed) or merge them and 301 the rest.
+- **Pages nothing links to**: link them from the home page or services menu and from 2–3 related pages, with words that say what the page is.
+- **Titles that open with "Home"**, **descriptions shared by several pages**, **nosnippet** (stops Google quoting the page in results and AI Overviews).
+- **Schema**: a business rating in the business's own schema (Google shows no stars for it; take it out), FAQ questions in schema that aren't on the page, a schema phone that isn't the page's number, and for a service-area business, a street address the Business Profile hides.
+- **Bingbot blocked** in robots.txt: ChatGPT search and Copilot find pages through Bing. Also check the site is in Bing Webmaster Tools.
+
+Pages at positions 8–20 are the cheapest wins. For each, open the three results above it and name the one concrete reason each wins (it answers the question, covers a section yours skips, is fresher, shows the price, or has more links). Make the smallest change that closes that gap, write down the starting position, impressions and clicks, and leave the page 3–4 weeks. Two rounds with no movement: stop editing, the search wants a different kind of page or the page needs links. A top-5 page with few clicks gets a new title and description only, so the effect can be read.
+
 Output, in this order:
 1. **Headline** — three numbers: clicks, impressions, leads from organic, each with the change.
 2. **What moved and why** — the two or three biggest changes, with the query or page behind each.
@@ -29,6 +41,8 @@ Output, in this order:
 
 ## Rules
 - Never present a number without its date range.
+- Never promise a ranking or a position.
+- Links: only when the page is right and still stuck. Earn them from real relationships (suppliers' dealer or installer pages, the chamber and trade groups, partners, local news about a real project, sites that mention the business without a link, old addresses other sites still link to: 301 them). Never recommend buying links that pass ranking credit, link networks or keyword-stuffed link text; a paid sponsorship link is marked sponsored or nofollow. Draft outreach for the agency to approve; never send it.
 - A drop in impressions with stable position is demand or seasonality, not a penalty. Say which.
 - If Search Console has under 16 days of data (a new property), say the baseline is still forming and keep conclusions light.
 - Do not change anything on the site from this skill. Hand edits to `seo-content`, which previews before it writes.
