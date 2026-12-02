@@ -29,6 +29,21 @@ Every write tool runs as a validated preview unless `confirm: true`. Show the pr
 ## Conversion tracking — check before anything else
 `ads_list_conversion_actions`. If there is no ENABLED primary action, the account is blind: every campaign reports 0 conversions no matter how many leads arrive, and Smart Bidding has nothing to learn from. Say that first. Then offer `ads_create_conversion_action` (WEBPAGE for a form / thank-you page — it returns the tag to install; AD_CALL for calls from the ad; WEBSITE_CALL for calls from the site) and tell the person exactly where the tag goes. On a WordPress site connected here you can install it yourself with `wp_install_tracking`: `ads_id` is the `AW-…` from the tag, `conversion_label` is the part after the slash in `send_to`, and `conversion_path` is the thank-you page. It installs by ID only and previews the exact tags first. `ads_update_conversion_action` fixes status, primary flag, name, value or counting (leads count ONE_PER_CLICK: one person sending the form twice is one lead). `ads_diagnose` flags the setups that quietly break bidding: a lead counted every time, a page view set as primary, the Ads tag and an imported GA4 lead both primary (each lead counted twice), and a conversion rate over 50% (a tag firing on a page everyone sees).
 
+Count each lead once:
+- One counted (primary) action per real lead path: the form, the call. A tap on the phone number stays **secondary** when the completed call is measured through Google's forwarding number (WEBSITE_CALL); with no forwarding number the tap is the phone lead. `ads_list_conversion_actions` returns `counted_twice` when a tap and a forwarded call are both counted, and `ads_diagnose` flags it too (NW Structures, 12/2/26).
+- Two website tags both counted as form leads are fine for two different forms and a double count when they fire on the same thank-you page: check one test lead in Tag Assistant before changing anything.
+- An action outside the Conversions column (include_in_conversions_metric false) changes nothing, whatever its counting. Never flag it.
+- Changing which actions are counted changes what bidding chases: it's the person's call.
+
+Account settings only a person can change in Google Ads (`ads_diagnose` reads both): **auto-tagging** must be on (Admin → Account settings), or ad clicks carry no click id, Analytics files paid visitors under other channels and a lead can't be traced to its ad. **Enhanced conversions for leads** (Goals → Settings) recovers form leads lost to blocked cookies and switched devices; it adds no cost.
+
+Reading the numbers without false alarms:
+- The last 3 days are still filling in (conversions are dated to the click). Never call a trend from them.
+- A test lead sent without clicking a live ad never shows in Google Ads. Judge a test by the tag firing (Tag Assistant, `site_check`), not by the Ads count.
+- Analytics and Ads disagreeing by 10–30% is normal (different counting and windows). Over 40%, a sudden change in a gap that was stable, or one source at zero is worth a look.
+- Google and Meta each claim the same lead. Never add their conversions together: the CRM or the form count is the total.
+- Booked jobs: at a local account's volume, keep bidding on the lead. Importing booked jobs (with the click id) as a secondary action is worth it for reporting cost per job, not as the bidding goal.
+
 ## Who the campaigns reach, and what Google won't show
 - `ads_diagnose` → "Campaign settings", judged on the account's own numbers: clicks from people outside the service area (Google's default reaches anyone "in, or interested in" it), Display inside a Search campaign, or Search Partners that cost money without a lead. Out-of-area or partner clicks that convert are kept. Propose the change with those numbers through `ads_campaign_settings` (location PRESENCE, display false, search_partners false); it changes who sees the ads, so it waits for the person. New campaigns from `ads_create_campaign` start with people in the area, partners and Display off.
 - "Disapproved ads": ads and assets Google won't show, with the policy named. Write a compliant replacement, then pause the old one.
@@ -40,7 +55,7 @@ Every write tool runs as a validated preview unless `confirm: true`. Show the pr
 ## "Install call tracking" for a client
 One prompt, this order, each write previewed then confirmed:
 1. `ads_create_conversion_action` type **AD_CALL** ("Calls from ads"), then `ads_add_extensions` kind CALL with the client's lead number — calls placed from the ad are counted with no site code.
-2. `ads_create_conversion_action` type **WEBSITE_CALL** ("Calls from the website") and type **WEBPAGE** named "Phone click". Note each label.
+2. `ads_create_conversion_action` type **WEBSITE_CALL** ("Calls from the website") and type **WEBPAGE** named "Phone click" with `primary_for_goal: false` (the website-call action counts the real call; a counted tap would count the same caller twice). Note each label.
 3. `wp_tracking_status`, then ONE `wp_install_tracking` call: `ads_id` (the AW- id), `phone_number` (exactly as shown on the site), `phone_clicks: "on"`, `phone_click_label` (the Phone click label), `call_conversion_label` (the website-call label), and `ga4_id` if Analytics is not already on the page. Preview shows the exact tags; confirm.
 4. Tell them to purge any page cache, tap the number on the site once, and that Ads shows the test within a few hours.
 
@@ -50,7 +65,18 @@ One prompt, this order, each write previewed then confirmed:
 If the site is not connected with an Administrator password or the Bridge is older than 1.2.0, the tool says so — relay it; those are one-time steps for the agency.
 
 ## Bidding
-`ads_campaign_bidding` shows the strategy and the last 30 days of conversions. Rules of thumb for a local-service account: under ~30 conversions a month, Maximize conversions with no target, or Maximize clicks with a CPC ceiling; a target CPA only once volume exists, set near the recent actual cost per lead. `ads_set_bidding_strategy` previews the before/after and warns when a target is premature.
+`ads_campaign_bidding` shows the strategy and the last 30 days of conversions. Follow the campaign's own monthly conversions:
+- under 15: Maximize clicks with a CPC ceiling, or Manual CPC (smart bidding is guessing);
+- 15–30: Maximize conversions with no target;
+- 30+ and steady: a target CPA at or just above the last 30 days' actual cost per lead.
+Move a budget about 20% at a time, 3–5 days apart; a target 10–15% at a time, two weeks apart (each change restarts learning). Leave a campaign alone while its bidding is learning unless something is broken. A single day up to twice the daily budget is normal; judge pacing over the month. `ads_set_bidding_strategy` previews the before/after and warns when a target is premature. Bidding and budget changes are always the person's call.
+
+## Judging keywords and search terms
+- Zero conversions on fewer than about 30 clicks proves nothing (it only rules out rates above ~10%). Call a keyword or ad dead at about 3 times the account's cost per lead with nothing, not before.
+- The search terms report hides low-volume searches; on small accounts it often shows well under half the clicks (`ads_diagnose` says how much). Judge themes, not totals, and never claim "all the waste" from it.
+- Don't compare periods across a change in bids, keywords, budget or ads as if they were one test.
+- Keep brand searches in their own campaign with their own budget; judge the account on non-brand results, never present a cheap brand cost per lead as the win.
+- Broad match only with 30+ conversions a month in that campaign, smart bidding on and a tight negative list; until then phrase and exact.
 
 ## Extensions
 `ads_list_extensions` lists sitelinks, callouts, structured snippets and call assets with a `gaps` list. A finished search campaign has 4+ sitelinks (service pages), 4+ callouts (licensed, free estimates, financing, warranty), one structured snippet (Services: …) and a call asset with the client's lead line. `ads_add_extensions` adds them per campaign or account-wide; `ads_remove_extension` retires an old one. A phone number change is add the new, then remove the old.
@@ -75,6 +101,9 @@ Every campaign should start on a **dedicated landing page**: one service, the ar
 
 ## Changing where an ad sends people
 `ads_set_ad_url` changes an existing ad's landing page (Search, Demand Gen and other types Google allows); the ad keeps its history. Find `ad_id` with an `ads_report` query on `ad_group_ad`, run `landing_evidence` first, preview, then confirm.
+
+## Links you build
+Tag every link you put in an ad, post or email with utm values in lowercase, words joined by hyphens, one spelling per source (`google`, `facebook`, `gbp`), and never an email or phone number in a link. `utm_medium=cpc` for paid search, `paid-social` for Meta, so the lead forms and Analytics file them as paid.
 
 ## Rules
 - Never enable spend without an explicit instruction that names the campaign.
