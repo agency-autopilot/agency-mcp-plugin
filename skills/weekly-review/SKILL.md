@@ -31,6 +31,13 @@ A verdict says what moved after a change, not that the change caused it. Keep th
 - A win: leave it, and say what it suggests trying next.
 - Nothing listed: only changes confirmed through Agency Autopilot appear. Changes made directly in Google Ads or Meta Ads Manager are not in this review.
 
+## Judge it like a recurring check
+- A quiet week is a good result: act only where a number crossed a real line.
+- Before calling a change a loss, rule out the dull causes: small numbers, a holiday or season, a tracking break, or another change in the same window.
+- Keep what the data shows apart from what you think caused it, and name what's missing.
+- End each ads account with one call: HOLD, FIX (a named problem), TEST (an idea worth spend) or INVESTIGATE (the numbers can't be trusted yet).
+- The same fix missed twice on the same thing: don't try a third version; name the likely real cause and the next lever.
+
 ## Rules
 - Do not reverse anything without an explicit yes.
 - Do not judge a change marked `too_new`.

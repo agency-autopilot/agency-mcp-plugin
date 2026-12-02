@@ -22,6 +22,16 @@ description: Drafts or optimises a page or blog post on a client's website — W
 - Internal links: to the two or three most related service pages and the contact page.
 - Length follows the job: service pages 600–1,000 words, location pages 400–700, posts as long as the answer needs.
 
+## Copy that brings calls
+- Decide what you were handed before rewriting. Generic or empty copy: rebuild it from the client's facts. Copy in the owner's own voice: keep their words and argument, fix only the buried point, vague lines and tells. "Fix this line": change that line only. Undo any change you can't give a reason for.
+- Fix the biggest thing first and say why it ranks there: (1) a visitor knows in five seconds what the business does and where, and the headline matches the search or ad that brought them; (2) one main action named for what they get, visible without scrolling (for a trade, tap-to-call first, the form second); (3) proof beside it: the real rating and review count, years, photos of their own jobs; (4) the two or three worries answered (how quotes or pricing work, timing, will they show up); (5) friction: extra form fields, a slow page, a phone number that isn't a link.
+- Three tests for every line: a customer can picture it, it could be checked true or false, and a competitor couldn't paste it onto their site unchanged.
+- Claims the client can back only. When the proof is missing (a review count, a licence number, a written warranty), leave the claim out and ask the person for the proof.
+- Plain and specific, one punchy line per section at most. Never "it's not X, it's Y", "no X, no Y, no Z" lists, "The result? ..." set-ups, stock openers ("In today's...", "Whether you're...", "Look no further") or em dashes in headlines and buttons.
+- Buttons say what the visitor gets ("Call for a quote", "Get my fence quote"), never "Submit" or "Learn more".
+- Lead forms (`create_lead_form`): only what's needed to call back (name, phone, what they need, town or ZIP); email and message optional. Its preview carries `form_check` when the form breaks these.
+- `wp_write_post` and `wp_replace_in_post` return `copy_check` when the text has tells, weak buttons or claims to confirm. It is advice: fix what it lists, or tell the person why a line stays.
+
 ## Written to be quoted by AI answers too (ChatGPT, Perplexity, Claude, Google's AI Overviews)
 - Answer first: the opening paragraph says what the business does, where and for whom, in plain words, before any story. AI answers and Google's snippets quote the first lines.
 - Real numbers only: a price range, a permit rule, a timeline, the CCB or licence number, years in business, all from the client's own facts or attributed sources. Never invent a statistic or a claim.
