@@ -1,0 +1,17 @@
+{
+  "description": "First-run hint: the first time Claude Code starts with Agency Autopilot installed, say what to type first.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/first-run.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

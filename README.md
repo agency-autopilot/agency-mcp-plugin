@@ -17,9 +17,9 @@ Agency Autopilot (https://getagencyautopilot.com) connects the accounts your age
 /plugin install agency-mcp@agency-mcp
 ```
 
-Then open a new chat and type **"Set up my first client"**. It finds the accounts you already manage, groups them by business, and you pick one, right in the chat. After that, ask "how is that client doing this month?"
+Then start a new session and type **`/agency-mcp:start`**. It connects your Google account if it isn't yet, finds the accounts you already manage, groups them by business, sets up the one you pick right in the chat, and answers "how is that client doing this month?" in its own numbers. The first time Claude Code starts with the plugin, it reminds you of this once.
 
-The first tool call opens a Google sign-in for the Agency Autopilot connector. Sign in with the Google account you use to manage your clients. Adding more clients works the same way, in the chat (or at https://getagencyautopilot.com/dashboard → Clients), so reports and per-client questions resolve by name.
+If the connector isn't signed in yet, run `/mcp`, pick **agency-mcp** and sign in with the Google account you use to manage your clients. Adding more clients works the same way, in the chat (or at https://getagencyautopilot.com/dashboard → Clients), so reports and per-client questions resolve by name.
 
 Pricing: free for one client; paid plans are per client (see the site). No cost is charged through this plugin.
 
@@ -28,7 +28,7 @@ Pricing: free for one client; paid plans are per client (see the site). No cost 
 | Skill | What it does |
 |---|---|
 | `autopilot` | Runs Autopilot on a client: leads and forms, tracking, the website and SEO, Google Ads and Business Profile, within the limits you set, on your own Claude plan. Starts in shadow; scores its own changes on leads and undoes what hurt; sets up the weekly task. Premium. |
-| `start` | First-run guide: what is connected, what to do next, and what to ask first. Triggers on "how do I set this up" / "what can you do". |
+| `start` | First-run guide (`/agency-mcp:start`): connects Google if needed, sets up the first client, and answers a first question about it. Also triggers on "how do I set this up" / "what can you do". |
 | `connect-accounts` | Connects a platform or an extra login from the conversation with a one-time link, creates a link a client can use to connect their own accounts instead of granting manager access, and groups accounts into clients with a name check so one business's data never lands under another. |
 | `client-audit` | A scorecard of what to fix first across Google Ads, Meta ads, Search Console and Analytics, with the amount each problem is costing. "Do it all" then previews the keyword pauses and negative keywords together and applies them in one confirmed step. |
 | `weekly-review` | Every change you confirmed, with the week before set against the week after: win, loss, flat or too new to judge. |
