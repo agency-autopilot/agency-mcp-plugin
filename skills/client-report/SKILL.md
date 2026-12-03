@@ -34,5 +34,6 @@ Suggested sections, only those with data:
 
 ## Rules
 - Every number carries its period.
+- Write like a person: no "it's not X, it's Y", no "no X, no Y, no Z" lists, no "The result? ..." set-ups, no stock openers ("In today's...", "Here's the thing"), no em dashes. State the plain fact. Autopilot's own report words are refused when they slip.
 - Never hide a bad month. State it, explain it, say the fix.
 - If a source failed to read, tell the agency privately and leave the section out of the client-facing report.

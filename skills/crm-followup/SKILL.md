@@ -25,6 +25,19 @@ Each write previews first and applies only on `confirm: true` after an explicit 
 - `highlevel_add_note`.
 - `highlevel_send_message` — one email or SMS to one existing contact. Show the exact text in the preview. There is no bulk send and nothing is ever deleted.
 
+## What counts as a lead
+A real person asking about a service the client sells, in its area. Not leads: spam, sales and SEO pitches, job seekers, wrong numbers, duplicates of the same person. Stages that hold those belong in the client's "What counts as a lead" settings (dashboard), where stage names that sound like not a lead are marked; tick them so reports and Autopilot count only real inquiries.
+
+## Speed and follow-up
+- A lead answered within minutes is far likelier to book than one answered the next day; a new lead with no reply after a business day is a problem to name, plainly and without blame.
+- A deal sitting in one stage much longer than its usual time, or a no-show with no follow-up, is worth one line in the answer.
+
+## Texting rules (SMS)
+- Text only people who gave their number to this business for it; one reply STOP (or END, CANCEL, QUIT, UNSUBSCRIBE) stops everything, and HighLevel's do-not-disturb is honoured.
+- Name the business in the text when the contact might not know the number. Keep to daytime in the contact's time zone (about 9am to 8pm) for anything that isn't an answer to them.
+- Plain punctuation, no emoji: one curly quote or emoji makes a text cost two to three times as many segments.
+- Never more than one text in a row without a reply, and nothing that promises a price or a visit the agency hasn't agreed.
+
 ## Output
 Lead with the answer (a count, a list of names waiting, the number won), then the period, then the suggested next action with the preview if it is a write.
 
