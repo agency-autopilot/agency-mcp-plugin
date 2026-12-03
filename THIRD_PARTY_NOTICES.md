@@ -9,6 +9,10 @@ terms require.
 - Source: https://github.com/coreyhaines31/marketingskills
 - Used for (ideas adapted, 12/2/26): the seo-audit, seo-content, keyword-research and local-seo-gbp skills. Skills
   drawn on: seo-audit, ai-seo, schema, site-architecture, programmatic-seo, content-strategy, link-building.
+- Used for (ideas adapted, 12/2/26): the google-ads-manager and meta-ads-manager skills. Skills drawn on:
+  conversion-tracking, analytics, attribution, ads, ad-creative.
+- Used for (ideas adapted, 12/2/26): copy, conversion, lead and recurring-check rules in the plugin's skills. Skills
+  drawn on: cro, copywriting, copy-editing, marketing-loops, competitor-profiling, sms, revops.
 
 ```
 MIT License
