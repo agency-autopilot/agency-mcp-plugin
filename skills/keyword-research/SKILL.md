@@ -20,11 +20,14 @@ Score = intent × volume × winnability.
 - Intent: "near me", "cost", "installers", "company", city names → high. "how to", "DIY", "ideas" → informational (blog only, or negatives for ads).
 - Winnability: existing impressions and a page that already matches beat brand-new terms.
 - Local: prefer the geo-scoped volume over national numbers.
+- Customer fit beats volume: a search that matches what the client sells and the jobs it wants ranks above a bigger, vaguer one. Add the questions customers actually ask (reviews, calls, CRM messages: cost, materials compared, how long, permits) even at low volume.
+- One page owns each group of searches. Two pages chasing the same search split it (`gsc_insights` shows the split): pick one owner, merge the other into it and 301.
 
 ## Output
 A keyword map, one row per target: keyword · monthly volume · competition · bid range · current position (or "new") · **page that should own it** (existing URL or "new page: <title>") · priority (1–3).
 Then:
-- Three to five **page briefs** for the top new pages: working title, primary keyword, 3–5 secondaries, questions to answer.
+- Three to five **page briefs** for the top new pages: working title, primary keyword, 3–5 secondaries, questions to answer, and one line on what the page will add that the top results lack.
+- Town searches ("fence company Keizer"): a separate town page only when there is something true to say about that town (jobs, photos, reviews, local details, Search Console searches from it); otherwise the town goes on the service-area page. Never plan pages that only swap the town name.
 - A **negative list** for paid search: informational and DIY terms found along the way.
 
 ## Rules
